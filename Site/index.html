@@ -1,0 +1,285 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Médica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+
+    <nav class="navbar">
+        <div class="navbar-menu">
+            <div class="navbar-start">
+
+                <div onmouseenter="dropdowner('pac')" onmouseleave="dropdowner('pac')" class="navbar-item has-dropdown is-hoverable">
+                    <button class="navbar-link borderless">Pacientes</button>
+                    <div id="pac" class="navbar-dropdown">
+                        <button class="navbar-item borderless" onclick="listar('main_container_pacientes')">Listar</button>
+                        <button class="navbar-item borderless" onclick="dropdowner('modal_cadastrar')">Cadastrar</button>
+                    </div>
+                </div>
+
+                <div onmouseenter="dropdowner('med')" onmouseleave="dropdowner('med')" class="navbar-item has-dropdown is-hoverable">
+                    <button class="navbar-link borderless">Médicos</button>
+                    <div id="med" class="navbar-dropdown">
+                        <button class="navbar-item borderless" onclick="listar('main_container_medicos')">Listar</button>
+                        <button class="navbar-item borderless" onclick="dropdowner('modal_cadastrar_medico')">Cadastrar</button>
+                    </div>
+                </div>
+
+                <div class="navbar-item">
+                    <button onclick="dropdowner('modal_cadastrar_consulta')" class="navbar-link borderless">
+                        Adicionar consulta
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <div id="main_container_pacientes" class="container">
+            <header><h1>Lista de Pacientes</h1></header>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data de Nascimento</th>
+                        <th>Data de Cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="main_container_medicos" class="container">
+            <header><h1>Lista de Médicos</h1></header>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data de Cadastro</th>
+                        <th>
+                            Especialidade
+                            <br>
+                            <select id="Filtro_Especialidade_Th" class="Search_Especialidade" onchange="filtrarMedicos()"></select>
+                        </th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="modal-consulta" class="modal">
+            <div class="modal-content">
+                <h3>Consultas</h3>
+
+                <table id="modal-lista">
+                    <tr>
+                        <th>Médico</th>
+                        <th>Paciente</th>
+                        <th>Data</th>
+                    </tr>
+                </table>
+
+                <button type="button" class="button is-danger" onclick="dropdowner('modal-consulta')">
+                    Fechar
+                </button>
+            </div>
+        </div>
+
+        <div id="modal_cadastrar" class="modal">
+            <div class="modal-content">
+                <h2>Cadastrar novo Paciente</h2>
+
+                <form onsubmit="return false;">
+                    <table>
+                        <tr>
+                            <td><label>Nome</label></td>
+                            <td><input id="paciente_nome" type="text" required></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Data de Nascimento</label></td>
+                            <td><input id="paciente_data" type="date" required></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <button type="button" class="button is-primary" onclick="cadastrar_paciente()">
+                                    Cadastrar
+                                </button>
+                            </td>
+
+                            <td>
+                                <button type="button" class="button is-danger" onclick="dropdowner('modal_cadastrar')">
+                                    Fechar
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal_cadastrar_consulta" class="modal">
+            <div class="modal-content">
+                <h2>Cadastrar nova Consulta</h2>
+
+                <form onsubmit="return false;">
+                    <table>
+                        <tr>
+                            <td><label>Médico</label></td>
+                            <td><select id="Select_Medico" required></select></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Paciente</label></td>
+                            <td><select id="Select_Paciente" required></select></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Data</label></td>
+                            <td><input id="consulta_data" type="date" required></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Hora</label></td>
+                            <td><input id="consulta_hora" type="time" required></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <button type="button" class="button is-primary" onclick="cadastrar_consulta()">
+                                    Cadastrar
+                                </button>
+                            </td>
+
+                            <td>
+                                <button type="button" class="button is-danger" onclick="dropdowner('modal_cadastrar_consulta')">
+                                    Fechar
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+
+            </div>
+        </div>
+
+        <div id="modal_editar" class="modal">
+            <div class="modal-content">
+                <h2>Editar paciente</h2>
+
+                <form id="form_editar" onsubmit="return false;">
+                    <table>
+                        <tr>
+                            <td><label>Nome</label></td>
+                            <td><input id="editar_nome" type="text" required></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Data de nascimento</label></td>
+                            <td><input id="editar_data" type="date" required></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <button type="button" class="button is-primary" onclick="salvar_edicao()">Salvar</button>
+                            </td>
+
+                            <td>
+                                <button type="button" class="button is-danger" onclick="dropdowner('modal_editar')">Fechar</button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+
+            </div>
+        </div>
+
+        <div id="modal_editar_medico" class="modal">
+            <div class="modal-content">
+                <h2>Editar médico</h2>
+
+                <form onsubmit="return false;">
+                    <table>
+                        <tr>
+                            <td><label>Nome</label></td>
+                            <td><input id="editar_medico_nome" type="text" required></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Especialidade</label></td>
+                            <td>
+                                <select id="editar_medico_especialidade" class="Search_Especialidade" required></select>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <button type="button" class="button is-primary" onclick="salvar_edicao_medico()">
+                                    Salvar
+                                </button>
+                            </td>
+
+                            <td>
+                                <button type="button" class="button is-danger" onclick="dropdowner('modal_editar_medico')">
+                                    Fechar
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal_cadastrar_medico" class="modal">
+            <div class="modal-content">
+                <h2>Cadastrar novo médico</h2>
+
+                <form onsubmit="return false;">
+                    <table>
+                        <tr>
+                            <td><label>Nome</label></td>
+                            <td><input id="medico_nome" type="text" required></td>
+                        </tr>
+
+                        <tr>
+                            <td><label>Especialidade</label></td>
+                            <td><select id="Select_Especialidade" required></select></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <button type="button" class="button is-primary" onclick="cadastrar_medico()">
+                                    Cadastrar
+                                </button>
+                            </td>
+
+                            <td>
+                                <button type="button" class="button is-danger" onclick="dropdowner('modal_cadastrar_medico')">
+                                    Fechar
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
